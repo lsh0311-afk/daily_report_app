@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SecureX 일일 업무보고서 자동 생성기</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-header">
+      <h1>SecureX 일일 업무보고서 자동 생성기</h1>
+    </header>
+
+    <main class="app-layout">
+      <section class="panel input-panel">
+        <div class="api-key-section">
+          <div class="api-key-header">
+            <label for="apiKeyInput">OpenAI API Key</label>
+            <span id="apiKeyStatus">API Key 미설정</span>
+          </div>
+          <div class="api-key-actions">
+            <input type="password" id="apiKeyInput" placeholder="OpenAI API Key를 입력하세요">
+            <button id="saveApiKeyBtn" class="btn btn-secondary">API Key 저장</button>
+            <button id="deleteApiKeyBtn" class="btn btn-danger">API Key 삭제</button>
+          </div>
+          <p class="api-key-note">LocalStorage는 실습용 임시 저장소입니다. 실제 운영 서비스에서는 API Key를 서버에서 관리해야 합니다.</p>
+        </div>
+
+        <div class="form-group">
+          <label for="reportDate">작성일</label>
+          <input type="date" id="reportDate">
+        </div>
+
+        <div class="form-group">
+          <label for="messengerInput">메신저 대화 내용</label>
+          <textarea id="messengerInput" rows="16" placeholder="메신저 대화 내용을 붙여넣으세요."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="jiraInput">JIRA 업무 데이터</label>
+          <textarea id="jiraInput" rows="12" placeholder="JIRA CSV 또는 업무 데이터를 붙여넣으세요."></textarea>
+        </div>
+
+        <div class="button-row">
+          <button id="loadSampleBtn" class="btn btn-secondary">샘플 데이터 불러오기</button>
+          <button id="localSampleBtn" class="btn btn-primary">로컬 샘플 보고서 생성</button>
+          <button id="generateBtn" class="btn btn-secondary">AI 보고서 생성</button>
+        </div>
+      </section>
+
+      <section class="panel output-panel">
+        <div class="output-header">
+          <h2>보고서 출력</h2>
+          <div class="button-row compact">
+            <button id="copyBtn" class="btn btn-secondary">보고서 복사</button>
+            <button id="downloadBtn" class="btn btn-secondary">TXT로 다운로드</button>
+            <button id="resetBtn" class="btn btn-danger">초기화</button>
+          </div>
+        </div>
+
+        <div class="output-meta">
+          <span id="reportModeText">보고서 생성 방식: 로컬 샘플 생성</span>
+          <span class="api-note">※ OpenAI API Key 없이 실행 가능한 로컬 샘플 모드</span>
+        </div>
+
+        <div class="report-output-layout">
+          <section class="report-section summary-section">
+            <div class="section-title-row">
+              <h3>업무 현황 요약표</h3>
+            </div>
+            <div class="table-wrap">
+              <table class="summary-table">
+                <thead>
+                  <tr>
+                    <th>구분</th>
+                    <th>주요 내용</th>
+                    <th>담당자</th>
+                    <th>상태</th>
+                    <th>우선순위</th>
+                    <th>다음 조치</th>
+                  </tr>
+                </thead>
+                <tbody id="summaryTableBody"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="report-section body-section">
+            <div class="section-title-row">
+              <h3>일일 업무보고서 본문</h3>
+            </div>
+            <pre id="reportBody" class="report-body"></pre>
+            <div id="generatedTime" class="generated-time"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
